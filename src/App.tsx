@@ -1,3 +1,5 @@
+import Game from "./components/Game";
+
 export default function App() {
-  return <h1>Tic Tac Toe</h1>;
+  return <Game />;
 }
