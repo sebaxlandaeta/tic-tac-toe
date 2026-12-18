@@ -1,79 +1,64 @@
 import { useState } from "react";
-import { checkWinner, checkDraw } from "../utils/game";
-import type { Turn, Scores } from "../interfaces/game";
+import { checkWinner, checkDraw, createInitialGame } from "../utils/game";
+import { INITIAL_SCORES } from "../utils/constans";
+import type { Scores, GameState } from "../interfaces/game";
 
+export  function useGame() {
+  const [game, setGame] = useState<GameState>(() => createInitialGame());
 
-export function useGame() {
-    const [board, setBoard] = useState<string[]>(Array(9).fill(""));
-    const [turn, setTurn] = useState<Turn>("x");
-    const [winner, setWinner] = useState<string | null>(null);
-    const [isDraw, setIsDraw] = useState<boolean>(false);
-    const [scores, setScores] = useState<Scores>({ x: 0, o: 0, draws: 0 })
-  
-    const updateBoard = (index: number) => {
-      if (board[index] || winner || isDraw) return;
-  
-      const newBoard = [...board];
-      newBoard[index] = turn;
-      setBoard(newBoard);
-  
+  const updateBoard = (index: number) => {
+    setGame((prev) => {
+      if (prev.board[index] || prev.winner || prev.isDraw) return prev;
+
+      const newBoard = [...prev.board];
+      newBoard[index] = prev.turn;
       const newWinner = checkWinner(newBoard);
       if (newWinner) {
-        setWinner(newWinner);
-        accumulateWins(newWinner);
-        return;
-      }
-  
-      if (checkDraw(newBoard)) {
-        setIsDraw(true);
-        accumulateDraws(true)
-        return;
-      }
-  
-      setTurn((prev) => (prev === "x" ? "o" : "x"));
-    };
+        const nextScores: Scores =
+          newWinner === "x" || newWinner === "o"
+            ? { ...prev.scores, [newWinner]: prev.scores[newWinner] + 1 }
+            : prev.scores;
 
-    const accumulateWins = (newWinner: string) => {
-      if (newWinner === "x" || newWinner === "o") {
-        setScores((prev) => ({
+        return {
           ...prev,
-          [newWinner]: prev[newWinner] + 1,
-        }));
+          board: newBoard,
+          winner: newWinner,
+          scores: nextScores,
+        };
       }
-    };
 
-    const accumulateDraws = (draw: boolean) => {
-      if (!draw) return;
-      setScores((prev) => ({
+      if (checkDraw(newBoard)) {
+        return {
+          ...prev,
+          board: newBoard,
+          isDraw: true,
+          scores: { ...prev.scores, draws: prev.scores.draws + 1 },
+        };
+      }
+
+      return {
         ...prev,
-        draws: prev.draws + 1,
-      }));
-    };
-  
-    const resetGame = () => {
-      setBoard(Array(9).fill(""));
-      setTurn("x");
-      setWinner(null);
-      setIsDraw(false);
-    };
+        board: newBoard,
+        turn: prev.turn === "x" ? "o" : "x",
+      };
+    });
+  };
 
-    const resetScores = () => {
-      setScores({
-        x: 0,
-        o: 0,
-        draws: 0
-      })
-    };
+  const resetGame = () => {
+    setGame((prev) => createInitialGame(prev.scores));
+  };
 
-    return {
-        board,
-        turn,
-        winner,
-        isDraw,
-        scores,
-        updateBoard,
-        resetGame,
-        resetScores
-      
-    }
+  const resetScores = () => {
+    setGame((prev) => ({
+      ...prev,
+      scores: { ...INITIAL_SCORES },
+    }));
+  };
+
+  return {
+    game,
+    updateBoard,
+    resetGame,
+    resetScores,
+  };
 }

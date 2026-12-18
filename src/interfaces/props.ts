@@ -1,21 +1,24 @@
-
-import type { Scores, Turn } from "./game";
-export interface BoardProps {
+import type { Turn, GameState } from "./game";
+export interface WinnerModalProps {
   winner: string | null;
-  turn: Turn | null;
-  board: string[];
   isDraw: boolean;
-  scores: Scores
-  onReset: () => void;
-  onResetScores: () => void
-  onUpdate: (index: number) => void;
-}
-
-export interface GameButtonsProps {
-  board: (string | null)[];
-  scores: Scores;
   onResetGame: () => void;
   onResetScores: () => void;
+}
+
+export interface GameButton {
+  label: string;
+  onClick: () => void;
+  disabled?: boolean;
+  variant?: GameButtonVariant;
+  className?: string;
+}
+
+export interface ScoreCardProps {
+    label: string;
+    value: number;
+    subtitle?: string;
+    variant: "x" | "o" | "draws";
 }
 
 export interface PlayerTurnProps {
@@ -23,14 +26,17 @@ export interface PlayerTurnProps {
   winner: string | null
   isDraw: boolean
 }
-
-export interface ScoresProps {
-  x: number;
-  o: number;
-  draws: number;
+export interface BoardProps {
+  game: GameState
+  onUpdate: (index: number) => void;
 }
 
 export interface SquareProps {
   value: string;
   onUpdate: () => void;
 }
+export interface GameButtonProps {
+  btn: GameButton
+}
+
+export type GameButtonVariant = "blue" | "emerald";

@@ -1,3 +1,5 @@
+import type { ScoreCardProps } from "../interfaces/props";
+
 export const colorVariant = (value: string | null) => {
   if (value === "x") return "blue-400";
   if (value === "o") return "emerald-400";
@@ -25,4 +27,26 @@ export const getVariantClasses = (variant: string | null) => {
         border: "border-gray-300/10",
       };
   }
+};
+
+export const getClassScoreCard = (variant: ScoreCardProps["variant"]) => {
+  const styles = {
+    x: {
+      container: "bg-blue-500/10 border-blue-400",
+      label: "text-blue-400",
+      value: "text-slate-100",
+    },
+    o: {
+      container: "bg-emerald-500/10 border-emerald-400",
+      label: "text-emerald-400",
+      value: "text-slate-100",
+    },
+    draws: {
+      container: "bg-slate-400/10 border-slate-400",
+      label: "text-slate-300",
+      value: "text-slate-100",
+    },
+  };
+
+  return styles[variant];
 };
