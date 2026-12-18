@@ -57,6 +57,14 @@ export function useGame() {
       setIsDraw(false);
     };
 
+    const resetScores = () => {
+      setScores ({
+        x: 0,
+        o: 0,
+        draws: 0
+      })
+    };
+
     return {
         board,
         turn,
@@ -64,6 +72,7 @@ export function useGame() {
         isDraw,
         scores,
         updateBoard,
-        resetGame
+        resetGame,
+        resetScores
     }
 }

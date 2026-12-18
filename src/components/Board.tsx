@@ -3,7 +3,16 @@ import PlayerTurn from "./PlayerTurn";
 import type { BoardProps } from "../types/interfaces";
 
 export default function Board(props: BoardProps) {
-  const { winner, turn, board, isDraw, scores, onReset, onUpdate } = props;
+  const {
+    winner,
+    turn,
+    board,
+    isDraw,
+    scores,
+    onReset,
+    onUpdate,
+    onResetScores,
+  } = props;
 
   return (
     <section className="h-screen flex flex-col items-center justify-center gap-4">
@@ -15,6 +24,8 @@ export default function Board(props: BoardProps) {
             : `Tic Tac Toe`}
       </h1>
 
+      <h2>{winner || isDraw ? "Partida Terminada" : "En juego"}</h2>
+
       <div className="grid grid-cols-3 gap-2 w-fit">
         {board.map((cell, index) => (
           <Square
@@ -25,8 +36,7 @@ export default function Board(props: BoardProps) {
         ))}
       </div>
       <div>
-        Victorias X: {scores.x} | Victorias O: {scores.o} | Empates:{" "}
-        {scores.draws}
+        X: {scores.x} | Empates: {scores.draws} | O: {scores.o}
       </div>
       <PlayerTurn turn={turn} />
 
@@ -39,6 +49,13 @@ export default function Board(props: BoardProps) {
           Reiniciar partida
         </button>
       )}
+
+      <button
+        className="px-4 py-2 rounded-lg bg-slate-800 text-white font-medium hover:bg-slate-700 cursor-pointer"
+        onClick={onResetScores}
+      >
+        Reiniciar Puntos
+      </button>
     </section>
   );
 }

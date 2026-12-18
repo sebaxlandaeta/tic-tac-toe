@@ -5,6 +5,7 @@ export interface BoardProps {
   isDraw: boolean;
   scores: Scores
   onReset: () => void;
+  onResetScores: () => void
   onUpdate: (index: number) => void;
 }
 

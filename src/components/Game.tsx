@@ -2,8 +2,16 @@ import Board from "./Board";
 import { useGame } from "../hooks/useGame";
 
 export default function Game() {
-  const { board, turn, winner, isDraw, scores, updateBoard, resetGame } =
-    useGame();
+  const {
+    board,
+    turn,
+    winner,
+    isDraw,
+    scores,
+    updateBoard,
+    resetGame,
+    resetScores,
+  } = useGame();
   return (
     <>
       <Board
@@ -14,6 +22,7 @@ export default function Game() {
         scores={scores}
         onUpdate={updateBoard}
         onReset={resetGame}
+        onResetScores={resetScores}
       />
     </>
   );
