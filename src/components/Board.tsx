@@ -3,7 +3,7 @@ import PlayerTurn from "./PlayerTurn";
 import type { BoardProps } from "../types/interfaces";
 
 export default function Board(props: BoardProps) {
-  const { winner, turn, board, isDraw, onReset, onUpdate } = props;
+  const { winner, turn, board, isDraw, scores, onReset, onUpdate } = props;
 
   return (
     <section className="h-screen flex flex-col items-center justify-center gap-4">
@@ -24,7 +24,10 @@ export default function Board(props: BoardProps) {
           />
         ))}
       </div>
-
+      <div>
+        Victorias X: {scores.x} | Victorias O: {scores.o} | Empates:{" "}
+        {scores.draws}
+      </div>
       <PlayerTurn turn={turn} />
 
       {(winner || isDraw) && (
