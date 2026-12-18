@@ -58,7 +58,7 @@ export function useGame() {
     };
 
     const resetScores = () => {
-      setScores ({
+      setScores({
         x: 0,
         o: 0,
         draws: 0
@@ -74,5 +74,6 @@ export function useGame() {
         updateBoard,
         resetGame,
         resetScores
+      
     }
 }

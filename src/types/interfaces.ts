@@ -15,6 +15,8 @@ export interface SquareProps {
 }
 export interface PlayerTurnProps {
   turn: Turn | null;
+  winner: string | null
+  isDraw: boolean
 }
 export interface Scores {
   x: number;

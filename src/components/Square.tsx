@@ -4,7 +4,7 @@ export default function Square({ value, onUpdate }: SquareProps) {
   return (
     <button
       onClick={onUpdate}
-      className="w-24 h-24 aspect-square border border-gray-300 bg-white text-2xl font-bold flex items-center justify-center"
+      className="aspect-square rounded-xl border border-blue-400/20 flex items-center justify-center text-4xl font-bold text-blue-400 hover:bg-blue-500/20 transition cursor-pointer"
     >
       {value}
     </button>

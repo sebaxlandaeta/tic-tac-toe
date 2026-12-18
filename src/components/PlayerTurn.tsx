@@ -1,18 +1,26 @@
 import type { PlayerTurnProps } from "../types/interfaces";
 
-export default function PlayerTurn({ turn }: PlayerTurnProps) {
-  const currentStyles = `scale-105 border-green-500 bg-green-300/20 text-green-400 shadow-lg shadow-green-500/30`;
-  const inactiveStyles = `border-slate-700 bg-slate-300/50 text-slate-800 opacity-50`;
-  const baseStyles = `flex h-13 w-13 items-center justify-center rounded-xl border text-2xl font-bold transition-all duration-300`;
-
-  const turnClass = (isActive: boolean) => {
-    return `${baseStyles}${isActive ? currentStyles : inactiveStyles}`;
-  };
-
+export default function PlayerTurn({ turn, winner, isDraw }: PlayerTurnProps) {
+  const status = winner || isDraw ? "Terminada" : "En partida";
   return (
-    <div className="flex items-center justify-center gap-4">
-      <div className={turnClass(turn === "x")}>X</div>
-      <div className={turnClass(turn === "o")}>O</div>
-    </div>
+    <>
+      <div>
+        <p className="text-[10px] text-slate-500 uppercase tracking-widest">
+          Turno Actual
+        </p>
+
+        <div className="flex items-center gap-2 mt-0.5">
+          <span className="text-blue-400 font-bold text-lg">
+            {turn?.toUpperCase()}
+          </span>
+          <span className="font-semibold text-sm">Es tu turno</span>
+        </div>
+      </div>
+
+      <div className="bg-[#172238] border border-white/5 rounded-full px-3 py-1.5 flex items-center gap-2">
+        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span className="text-[10px] text-slate-400">{status}</span>
+      </div>
+    </>
   );
 }
