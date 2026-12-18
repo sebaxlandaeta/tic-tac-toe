@@ -1,17 +1,18 @@
 import Square from "./Square";
+import PlayerTurn from "./PlayerTurn";
 import type { BoardProps } from "../types/interfaces";
 
 export default function Board(props: BoardProps) {
   const { winner, turn, board, isDraw, onReset, onUpdate } = props;
 
   return (
-    <section className="flex flex-col items-center gap-4">
-      <h1 className="text-xl font-bold">
+    <section className="h-screen flex flex-col items-center justify-center gap-4">
+      <h1 className="text-2xl font-bold">
         {winner
           ? `Ganador: ${winner.toUpperCase()}`
           : isDraw
             ? "¡Empate!"
-            : `Turno de: ${turn?.toUpperCase()}`}
+            : `Tic Tac Toe`}
       </h1>
 
       <div className="grid grid-cols-3 gap-2 w-fit">
@@ -23,6 +24,8 @@ export default function Board(props: BoardProps) {
           />
         ))}
       </div>
+
+      <PlayerTurn turn={turn} />
 
       {(winner || isDraw) && (
         <button

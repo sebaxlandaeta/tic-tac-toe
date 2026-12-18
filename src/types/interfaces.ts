@@ -11,5 +11,8 @@ export interface SquareProps {
   value: string;
   onUpdate: () => void;
 }
+export interface PlayerTurnProps {
+  turn: Turn | null;
+}
 
 export type Turn = "x" | "o";
