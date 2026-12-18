@@ -1,5 +1,5 @@
 import Square from "./Square";
-import type { BoardProps } from "../types/interfaces";
+import type { BoardProps } from "../interfaces/props";
 
 export default function Board(props: BoardProps) {
   const { board, onUpdate } = props;

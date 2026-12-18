@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { checkWinner, checkDraw } from "../utils/game";
-import type { Turn, Scores } from "../types/interfaces";
+import type { Turn, Scores } from "../interfaces/game";
 
 
 export function useGame() {

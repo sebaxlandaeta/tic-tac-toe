@@ -49,6 +49,8 @@ export default function Game() {
         <GameButtons
           onResetGame={resetGame}
           onResetScores={resetScores}
+          board={board}
+          scores={scores}
         />
       </section>
     </main>

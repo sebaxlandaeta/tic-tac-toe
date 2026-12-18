@@ -17,3 +17,7 @@ export const checkWinner = (board: string[]): string | null => {
 export const checkDraw = (board: string[]): boolean => {
   return board.every((square) => square !== "");
 };
+
+export const concatZero = (number: number) => {
+  return number < 10 ? `0${number}` : number
+}

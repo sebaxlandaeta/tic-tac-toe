@@ -1,10 +1,17 @@
-import type { SquareProps } from "../types/interfaces";
+import type { SquareProps } from "../interfaces/props";
+import { colorVariant, getVariantClasses } from "../utils/color-variants";
 
 export default function Square({ value, onUpdate }: SquareProps) {
+  const variant = colorVariant(value);
+  const { text, bg, border } = getVariantClasses(variant);
+
+  const baseStyles =
+    "aspect-square rounded-xl border flex items-center justify-center text-5xl font-bold transition cursor-pointer";
+
   return (
     <button
       onClick={onUpdate}
-      className="aspect-square rounded-xl border border-blue-400/20 flex items-center justify-center text-4xl font-bold text-blue-400 hover:bg-blue-500/20 transition cursor-pointer"
+      className={`${baseStyles} ${text} ${bg} ${border}`}
     >
       {value}
     </button>
