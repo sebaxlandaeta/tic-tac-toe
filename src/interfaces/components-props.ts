@@ -21,6 +21,7 @@ export interface ScoreCardProps {
     variant: "x" | "o" | "draws";
 }
 
+
 export interface PlayerTurnProps {
   turn: Turn | null;
   winner: string | null
@@ -35,6 +36,12 @@ export interface SquareProps {
   value: string;
   onUpdate: () => void;
 }
+
+export interface HeaderProps {
+  isDark: boolean;
+  onToggleTheme: () => void;
+}
+
 export interface GameButtonProps {
   btn: GameButton
 }

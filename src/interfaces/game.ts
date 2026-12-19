@@ -1,4 +1,4 @@
-import type { ScoreCardProps } from "./props";
+import type { ScoreCardProps } from "./components-props";
 
 export interface GameState {
   board: string[];
