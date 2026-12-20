@@ -17,7 +17,7 @@ export function WinnerModal({
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 dark:bg-slate-950/75 px-3.5 sm:px-4 py-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 dark:bg-slate-950/75 px-3.5 sm:px-4 py-4 brack"
     >
       <div
         className={`relative w-full max-w-sm max-h-[90dvh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#101a2d] p-5 sm:p-6 text-center shadow-2xl ${accent.glow}`}

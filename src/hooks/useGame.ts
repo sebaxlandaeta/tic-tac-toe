@@ -1,10 +1,10 @@
-import { useState } from "react";
 import { checkWinner, checkDraw, createInitialGame } from "../utils/game";
 import { INITIAL_SCORES } from "../utils/constans";
-import type { Scores, GameState } from "../interfaces/game";
+import type { Scores } from "../interfaces/game";
+import { useLocalStorage } from "./useLocalStorage";
 
 export  function useGame() {
-  const [game, setGame] = useState<GameState>(() => createInitialGame());
+  const [game, setGame] = useLocalStorage( 'GameStatus', createInitialGame());
 
   const updateBoard = (index: number) => {
     setGame((prev) => {

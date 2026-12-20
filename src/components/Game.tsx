@@ -1,16 +1,17 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import Board from "./Board";
 import Header from "./Header";
-import { ScoreCard } from "./ScoreCard";
 import PlayerTurn from "./PlayerTurn";
+import { ScoreCard } from "./ScoreCard";
 import { GameButton } from "./GameButton";
 import { useGame } from "../hooks/useGame";
 import { SCORE_CARDS } from "../utils/constans";
 import { WinnerModal } from "./ModalWinner";
+import { useLocalStorage } from "../hooks/useLocalStorage";
 
 export default function Game() {
   const { game, updateBoard, resetGame, resetScores } = useGame();
-  const [isDark, setIsDark] = useState<boolean>(true);
+  const [isDark, setIsDark] = useLocalStorage("ThemeIsDark", true);
 
   useEffect(() => {
     const root = document.documentElement;
